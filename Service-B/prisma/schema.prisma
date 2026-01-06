@@ -1,0 +1,45 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+}
+enum Currency {
+  USD
+  THB
+  KHR
+}
+
+
+
+model User {
+  id             String         @id @default(uuid()) @map("id")
+  name           String
+  email          String?        @unique
+  passwordHash   String?
+  googleId       String?        @unique
+  role           Role           @default(USER)
+  phoneNumber    String?        @unique
+  profileImage   String?
+  status         UserStatus     @default(ACTIVE)
+  walletCurrency Currency       @default(USD)
+  balance        Decimal        @default(0) @db.Decimal(20, 6)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+}

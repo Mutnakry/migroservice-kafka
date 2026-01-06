@@ -1,0 +1,654 @@
+{
+	"info": {
+		"_postman_id": "microservices-kafka-test",
+		"name": "Microservices Kafka API",
+		"description": "Complete API collection for testing NestJS microservices with Kafka communication",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "User Service (Service-B)",
+			"item": [
+				{
+					"name": "Create User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test(\"Response has user data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.have.property('id');",
+									"    pm.environment.set('userId', jsonData.data.id);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"USER\",\n  \"phoneNumber\": \"+1234567890\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:4501/users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4501",
+							"path": [
+								"users"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4501/users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4501",
+							"path": [
+								"users"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get User By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4501/users/:id",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4501",
+							"path": [
+								"users",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{userId}}",
+									"description": "User ID from environment or use: f4881743-4c8d-4ad3-afa1-0aecfe080d0a"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Users By IDs (Batch)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4501/users/batch/ids?ids={{userId}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4501",
+							"path": [
+								"users",
+								"batch",
+								"ids"
+							],
+							"query": [
+								{
+									"key": "ids",
+									"value": "{{userId}}",
+									"description": "Comma-separated user IDs"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Product Service (Service-C)",
+			"item": [
+				{
+					"name": "Create Product",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test(\"Response has product data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.have.property('id');",
+									"    pm.environment.set('productId', jsonData.data.id);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Laptop\",\n  \"description\": \"High-performance laptop with 16GB RAM and 512GB SSD\",\n  \"price\": 999.99,\n  \"category\": \"Electronics\",\n  \"stock\": 50,\n  \"imageUrl\": \"https://example.com/images/laptop.jpg\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:4502/products",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4502",
+							"path": [
+								"products"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get All Products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4502/products",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4502",
+							"path": [
+								"products"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Product By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4502/products/:id",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4502",
+							"path": [
+								"products",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{productId}}",
+									"description": "Product ID from environment or use: 724258c7-c0ab-420f-bc41-fd34aa914727"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Products By IDs (Batch)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4502/products/batch/ids?ids={{productId}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4502",
+							"path": [
+								"products",
+								"batch",
+								"ids"
+							],
+							"query": [
+								{
+									"key": "ids",
+									"value": "{{productId}}",
+									"description": "Comma-separated product IDs"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Order Service (Service-A) - Kafka Communication",
+			"item": [
+				{
+					"name": "Create Order (Kafka)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test(\"Response has order data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData).to.have.property('userId');",
+									"    pm.expect(jsonData).to.have.property('items');",
+									"    pm.environment.set('orderId', jsonData.id);",
+									"});",
+									"",
+									"pm.test(\"Order total is calculated correctly\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('total');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": \"{{userId}}\",\n  \"items\": [\n    {\n      \"productId\": \"{{productId}}\",\n      \"productName\": \"Laptop\",\n      \"quantity\": 1,\n      \"price\": 999.99\n    }\n  ],\n  \"status\": \"pending\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:4500/orders",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4500",
+							"path": [
+								"orders"
+							]
+						},
+						"description": "Creates an order. Service-A will use Kafka to validate user and product exist in Service-B and Service-C."
+					}
+				},
+				{
+					"name": "Create Order (Manual IDs)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": \"f4881743-4c8d-4ad3-afa1-0aecfe080d0a\",\n  \"items\": [\n    {\n      \"productId\": \"724258c7-c0ab-420f-bc41-fd34aa914727\",\n      \"productName\": \"Laptop\",\n      \"quantity\": 1,\n      \"price\": 999.99\n    }\n  ],\n  \"status\": \"pending\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:4500/orders",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4500",
+							"path": [
+								"orders"
+							]
+						},
+						"description": "Creates an order with hardcoded IDs. Make sure these IDs exist in User and Product services."
+					}
+				},
+				{
+					"name": "Get All Orders",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4500/orders",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4500",
+							"path": [
+								"orders"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Order By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4500/orders/:id",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4500",
+							"path": [
+								"orders",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{orderId}}"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Order With User (Kafka)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4500/orders/:id/user",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4500",
+							"path": [
+								"orders",
+								":id",
+								"user"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{orderId}}"
+								}
+							],
+							"description": "Gets order with user details fetched via Kafka from Service-B"
+						}
+					}
+				},
+				{
+					"name": "Get Order With Products (Kafka)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4500/orders/:id/products",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4500",
+							"path": [
+								"orders",
+								":id",
+								"products"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{orderId}}"
+								}
+							],
+							"description": "Gets order with product details fetched via Kafka from Service-C"
+						}
+					}
+				},
+				{
+					"name": "Get Order With User and Products (Kafka)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4500/orders/:id/full",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4500",
+							"path": [
+								"orders",
+								":id",
+								"full"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{orderId}}"
+								}
+							],
+							"description": "Gets order with both user and product details fetched via Kafka"
+						}
+					}
+				},
+				{
+					"name": "Get Orders By User ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4500/orders/user/:userId",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4500",
+							"path": [
+								"orders",
+								"user",
+								":userId"
+							],
+							"variable": [
+								{
+									"key": "userId",
+									"value": "{{userId}}"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Order Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"completed\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:4500/orders/:id",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4500",
+							"path": [
+								"orders",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{orderId}}"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Order",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4500/orders/:id",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4500",
+							"path": [
+								"orders",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{orderId}}"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Health Checks",
+			"item": [
+				{
+					"name": "Order Service Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4500/health",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4500",
+							"path": [
+								"health"
+							]
+						}
+					}
+				},
+				{
+					"name": "User Service Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4501/health",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4501",
+							"path": [
+								"health"
+							]
+						}
+					}
+				},
+				{
+					"name": "Product Service Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4502/health",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4502",
+							"path": [
+								"health"
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost",
+			"type": "string"
+		},
+		{
+			"key": "orderServicePort",
+			"value": "4500",
+			"type": "string"
+		},
+		{
+			"key": "userServicePort",
+			"value": "4501",
+			"type": "string"
+		},
+		{
+			"key": "productServicePort",
+			"value": "4502",
+			"type": "string"
+		}
+	]
+}
+
